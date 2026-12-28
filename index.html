@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>DocMaker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<section id="auth" hidden>
+  <h1>DocMaker</h1>
+  <form class="card" id="fa">
+    <div class="seg"><button type="button" id="m-in" aria-pressed="true">Entrar</button><button type="button" id="m-up" aria-pressed="false">Criar conta</button></div>
+    <label id="l-nome" hidden>Nome<input id="nome" autocomplete="name"></label>
+    <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
+    <label>Senha (mínimo 8 caracteres)<input id="senha" type="password" minlength="8" autocomplete="current-password" required></label>
+    <button class="b" id="ok">Entrar</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+<div id="shell" hidden>
+<header>
+  <h1>DocMaker</h1>
+  <nav role="tablist">
+    <button role="tab" data-tab="tpl">Modelos de contrato</button>
+    <button role="tab" data-tab="doc">Gerar documento</button>
+  </nav>
+  <button class="b s" id="sair">Sair</button>
+</header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<datalist id="roles"><option value="contratante"><option value="prestadora"><option value="testemunha1"><option value="testemunha2"><option value="fiador"></datalist>
+</div>
+<script type="module" src="/main.js"></script>
+</body>
+</html>
