@@ -454,6 +454,25 @@ function chips() {
       .join('') || '<span class="hint">Nenhum campo usado ainda.</span>'
 }
 
+function confirmarExclusao(nome) {
+  return new Promise((resolve) => {
+    const d = document.createElement('dialog')
+    d.className = 'modal'
+    d.innerHTML = `<h2>Deseja mesmo excluir?</h2>
+      <p>O modelo <strong>${esc(nome)}</strong> será apagado. Essa ação não pode ser desfeita.</p>
+      <form method="dialog">
+        <button class="b s" value="nao" autofocus>Cancelar</button>
+        <button class="b perigo" value="sim">Excluir</button>
+      </form>`
+    d.onclose = () => {
+      d.remove()
+      resolve(d.returnValue === 'sim')
+    }
+    document.body.append(d)
+    d.showModal()
+  })
+}
+
 document.addEventListener('click', async (e) => {
   const tb = e.target.closest('nav button')
   if (tb) {
@@ -548,7 +567,7 @@ document.addEventListener('click', async (e) => {
     toast('Modelo salvo')
   } else if (a == 'delt') {
     const alvo = S.templates.find((x) => x.id == (id || ui.tpl))
-    if (!alvo || !confirm('Excluir o modelo “' + alvo.name + '”? Essa ação não pode ser desfeita.'))
+    if (!alvo || !(await confirmarExclusao(alvo.name)))
       return
     S.templates = S.templates.filter((x) => x !== alvo)
     if (ui.gen == alvo.id) {
