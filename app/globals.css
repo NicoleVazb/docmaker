@@ -629,3 +629,22 @@ button.b.d {
   .arte { justify-content: flex-end; }
   .arte > strong { top: 20px; left: 20px; }
 }
+
+/* Cores do login, mantendo o cabeçalho no topo */
+:root { --ac: #3b52a8; --tag: #e8ecfb; --bg: #eef0f7; }
+header { background: linear-gradient(100deg, #0b0e1e 0%, #141d40 55%, #33468a 100%); border: 0; }
+header h1 { color: #fff; }
+header nav button { color: #b9c2e0; }
+header nav button[aria-selected='true'] { color: #fff; border-color: #9db1ff; }
+header #sair { color: #fff; background: transparent; border-color: #ffffff55; }
+main .card { border: 0; border-radius: 16px; box-shadow: 0 8px 28px #14204514; }
+main input, main select { background: #f4f5f9; border-color: transparent; }
+
+/* Edição centralizada */
+main { max-width: 1600px; }
+.edgrid { grid-template-columns: minmax(0, 1fr) 340px; }
+.edgrid .paper { width: 100%; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.edgrid .tb { justify-content: center; }
+main > [style*='max-width'] { max-width: 1100px !important; width: 100%; margin-left: auto; margin-right: auto; }
+@media (max-width: 900px) { .edgrid { grid-template-columns: 1fr; } }
+.tagbtn { flex-direction: column; align-items: flex-start; gap: 0; }

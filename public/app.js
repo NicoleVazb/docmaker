@@ -431,7 +431,7 @@ function panel() {
     .join('')
   const tg = (t, l, c) =>
     `<button class="tagbtn" style="border-left:4px solid ${c}" data-act="ctag" data-t="${esc(t)}"><span>${esc(l)}</span><code>{{${esc(t)}}}</code></button>`
-  return `<aside class="card side noprint" id="side"><h2>Campos para copiar</h2><p class="hint">Escolha o papel, clique no campo para copiar e cole no texto com Ctrl+V.</p><div class="chips" style="margin:0 0 10px">${rb}</div><div class="row"><input id="newrole" placeholder="novo papel, ex.: locador"><button class="b s" data-act="addrole">Adicionar papel</button></div>${pg(ui.role, tg, col)}<h2 style="margin-top:16px">Outros campos</h2>${tg('data.hoje', 'data de hoje', 'var(--line)')}</aside>`
+  return `<aside class="card side noprint" id="side"><h2>Campos para copiar</h2><p class="hint">Escolha o papel, clique no campo para copiar e cole no texto com Ctrl+V.</p><div class="chips" style="margin:0 0 10px">${rb}</div>${pg(ui.role, tg, col)}<h2 style="margin-top:16px">Outros campos</h2>${tg('data.hoje', 'data de hoje', 'var(--line)')}</aside>`
 }
 function chips() {
   const c = $('#chips')
@@ -499,17 +499,6 @@ document.addEventListener('click', async (e) => {
     ui.cb = 0
   } else if (a == 'role') {
     ui.role = b.dataset.r
-    refreshPanel()
-    return
-  } else if (a == 'addrole') {
-    const r = slug($('#newrole').value)
-    if (!r) {
-      toast('Digite o nome do papel')
-      return
-    }
-    if (!S.roles.includes(r)) S.roles.push(r)
-    ui.role = r
-    save()
     refreshPanel()
     return
   } else if (a == 'ctag') {
